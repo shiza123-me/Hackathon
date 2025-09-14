@@ -1,0 +1,104 @@
+:root {
+  --navy-blue: #063970;       /* Main navy blue */
+  --light-blue: #1E3A8A;      /* Slightly lighter blue for highlights */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  background-color: var(--navy-blue);
+  border-bottom: 3px solid var(--light-blue);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.logo:hover {
+  color: var(--light-blue);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-item {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-item:hover {
+  color: var(--light-blue);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--light-blue);
+  padding: 5px 10px;
+  border-radius: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid var(--navy-blue);
+}
+
+.username {
+  color: white;
+  font-weight: 600;
+}
+
+.btn-logout, .btn-login {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-logout {
+  background-color: var(--navy-blue);
+  color: white;
+}
+
+.btn-logout:hover {
+  background-color: #041F4B; /* darker shade of navy */
+}
+
+.btn-login {
+  background-color: var(--navy-blue);
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-login:hover {
+  background-color: #041F4B; /* darker shade on hover */
+}

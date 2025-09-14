@@ -1,0 +1,89 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.register-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.register-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.register-card h2 {
+  font-size: 26px;
+  color: #063970; /* navy blue */
+  text-align: center;
+  margin: 0;
+}
+
+.event-meta {
+  color: #1E3A8A; /* lighter navy */
+  font-size: 14px;
+  text-align: center;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.register-form label {
+  font-weight: 600;
+  color: #063970;
+}
+
+.register-form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.btn-google, .btn-register {
+  padding: 12px;
+  width: 100%;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  text-align: center;
+}
+
+.btn-google {
+  background-color: #063970; /* navy blue */
+  color: #fff;
+}
+
+.btn-google:hover {
+  background-color: #1E3A8A; /* lighter navy */
+  transform: scale(1.03);
+}
+
+.btn-register {
+  background-color: #1E3A8A;
+  color: #fff;
+}
+
+.btn-register:hover {
+  background-color: #063970;
+  transform: scale(1.03);
+}
+
+.registered-msg {
+  color: #063970;
+  font-weight: bold;
+  text-align: center;
+  font-size: 16px;
+}

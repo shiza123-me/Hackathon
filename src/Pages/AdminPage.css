@@ -1,0 +1,89 @@
+:root {
+  --dark-green: #3E5F44;
+  --light-green: #5E936C;
+}
+
+.admin-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.admin-container h2 {
+  font-size: 26px;
+  color: var(--dark-green);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.loading, .no-registrations {
+  text-align: center;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  color: var(--dark-green);
+}
+
+.registrations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.registration-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s;
+}
+
+.registration-card:hover {
+  transform: translateY(-3px);
+}
+
+@media(min-width: 768px) {
+  .registration-card {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.registration-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reg-name {
+  font-weight: bold;
+  color: var(--dark-green);
+}
+
+.reg-email {
+  font-weight: normal;
+  color: #555;
+  font-size: 14px;
+}
+
+.reg-phone, .reg-event, .reg-type {
+  font-size: 14px;
+  color: #666;
+}
+
+.reg-timestamp {
+  font-size: 12px;
+  color: #999;
+  margin-top: 8px;
+  text-align: right;
+}
+
+@media(min-width: 768px) {
+  .reg-timestamp {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,177 @@
+:root {
+ 
+  --navy-blue: #063970;
+  --light-navy: #1E3A8A;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: var(--navy-blue);
+}
+
+.event-detail-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.event-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 20px;
+}
+
+.event-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media(min-width: 768px) {
+  .event-content {
+    flex-direction: row;
+    gap: 30px;
+  }
+}
+
+.event-image {
+  flex: 1;
+  min-height: 220px;
+  max-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--light-blue);
+}
+
+.event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-image span {
+  color: white;
+  font-weight: bold;
+}
+
+.event-info {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.event-info h2 {
+  font-size: 26px;
+  color: var(--navy-blue);
+  margin: 0;
+}
+
+.event-meta {
+  font-size: 14px;
+  color: var(--light-navy);
+}
+
+.event-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.event-buttons {
+  display: flex;
+  flex-direction: column; /* stacked buttons */
+  gap: 10px;
+  margin-top: auto;
+}
+
+@media(min-width: 500px) {
+  .event-buttons {
+    flex-direction: row; /* side by side on larger screens */
+  }
+}
+
+.btn-register, .btn-back {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  transition: background-color 0.3s;
+}
+
+@media(min-width: 500px) {
+  .btn-register, .btn-back {
+    width: auto; /* auto width on larger screens */
+  }
+}
+
+.btn-register {
+  background-color: var(--navy-blue);
+  color: white;
+}
+
+.btn-register:hover {
+  background-color: var(--light-navy);
+}
+
+.btn-back {
+  background-color: var(--light-green);
+  color: white;
+}
+
+.btn-back:hover {
+  background-color: #063970;
+}
+.event-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.event-details {
+  flex: 1;
+}
+
+.event-logo {
+  width: 100px;
+  height: 100px;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-btn {
+  background-color:#063970 ;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.back-btn {
+  background-color: #2196F3;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

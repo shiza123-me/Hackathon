@@ -1,0 +1,60 @@
+/* Full-page shiny navy-blue background */
+.success-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(#063970); /* shiny navy blue gradient */
+  font-family: 'Arial', sans-serif;
+}
+
+/* Card in the center */
+.success-card {
+  background: #fff;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  text-align: center;
+  max-width: 400px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+.success-card h1 {
+  font-size: 2.5rem;
+  color: #063970;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Paragraph */
+.success-card p {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+/* Button styling */
+.success-btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: #063970; /* bright blue */
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.success-btn:hover {
+  background: #063970; /* darker blue on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Simple fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

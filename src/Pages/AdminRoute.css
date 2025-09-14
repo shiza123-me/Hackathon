@@ -1,0 +1,5 @@
+.admin-popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; }
+.admin-popup-container { background:#1B3A57; color:#fff; padding:2rem; border-radius:12px; width:360px; text-align:center; }
+.admin-popup-container input { width:100%; padding:0.6rem; margin:1rem 0; border-radius:6px; border:none; }
+.btn-login { padding:0.6rem 1rem; background:#4A90E2; border:none; border-radius:6px; color:#fff; cursor:pointer; font-weight:bold; }
+.btn-login:hover { background:#357ABD; }
