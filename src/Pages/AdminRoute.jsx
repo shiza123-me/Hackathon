@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Toast from "../components/Toast";
 import AdminPage from "../Pages/AdminPage";
-
+import "./AdminRoute.css";
 const ADMIN_EMAIL = "shizasultan117@gmail.com"; // only this email can access admin
 
 export default function AdminRoute() {

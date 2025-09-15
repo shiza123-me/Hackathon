@@ -3,6 +3,7 @@
   --light-green: #5E936C;
 }
 
+/* Main container */
 .admin-container {
   max-width: 1000px;
   margin: 40px auto;
@@ -16,6 +17,7 @@
   text-align: center;
 }
 
+/* Loading / empty states */
 .loading, .no-registrations {
   text-align: center;
   padding: 30px;
@@ -23,14 +25,17 @@
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   color: var(--dark-green);
+  font-size: 16px;
 }
 
+/* Registration list */
 .registrations-list {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
+/* Individual card */
 .registration-card {
   background-color: white;
   border-radius: 12px;
@@ -38,21 +43,16 @@
   padding: 15px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.2s;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .registration-card:hover {
   transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
 }
 
-@media(min-width: 768px) {
-  .registration-card {
-    flex-direction: row;
-    align-items: center;
-  }
-}
-
+/* Info section */
 .registration-info {
   display: flex;
   flex-direction: column;
@@ -62,12 +62,14 @@
 .reg-name {
   font-weight: bold;
   color: var(--dark-green);
+  font-size: 16px;
 }
 
 .reg-email {
   font-weight: normal;
   color: #555;
   font-size: 14px;
+  word-break: break-word; /* Fix overflow issue */
 }
 
 .reg-phone, .reg-event, .reg-type {
@@ -78,12 +80,49 @@
 .reg-timestamp {
   font-size: 12px;
   color: #999;
-  margin-top: 8px;
   text-align: right;
 }
 
+/* ✅ Desktop/tablet view */
 @media(min-width: 768px) {
+  .registration-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .registration-info {
+    flex: 2;
+  }
+
   .reg-timestamp {
+    flex: 1;
+    text-align: right;
     margin-top: 0;
+  }
+}
+
+/* ✅ Mobile view */
+@media(max-width: 767px) {
+  .registration-card {
+    padding: 15px;
+    gap: 8px;
+  }
+
+  .reg-name {
+    font-size: 15px;
+  }
+
+  .reg-email,
+  .reg-phone,
+  .reg-event,
+  .reg-type {
+    font-size: 13px;
+  }
+
+  .reg-timestamp {
+    text-align: left;
+    font-size: 12px;
+    margin-top: 5px;
   }
 }

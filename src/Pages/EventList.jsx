@@ -16,7 +16,7 @@ export default function EventsList() {
       setLoading(true);
       try {
         const snap = await getDocs(collection(db, "events"));
-        const arr = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const arr = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         setEvents(arr);
       } catch (err) {
         console.error(err);
@@ -38,7 +38,7 @@ export default function EventsList() {
           date: `2025-10-${i < 10 ? "0" + i : i}`,
           description: `This is sample event number ${i}. Join to learn and have fun!`,
           location: "Online / Demo Location",
-          image: "https://source.unsplash.com/random/400x200?sig=" + i
+          image: "https://source.unsplash.com/random/400x200?sig=" + i,
         });
       }
       setToast({ show: true, type: "success", message: "10 sample events added" });
@@ -47,7 +47,7 @@ export default function EventsList() {
       // Reload events
       setTimeout(async () => {
         const snap = await getDocs(collection(db, "events"));
-        setEvents(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        setEvents(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
       }, 800);
     } catch (err) {
       console.error(err);
@@ -74,15 +74,24 @@ export default function EventsList() {
         <div className="no-events">No events available yet.</div>
       ) : (
         <div className="events-grid">
-          {events.map(ev => (
+          {events.map((ev) => (
             <div key={ev.id} className="event-card">
               <img src={ev.image || "https://via.placeholder.com/400x200"} alt={ev.title} />
               <h3>{ev.title}</h3>
-              <p className="event-date">{ev.date} • {ev.location ?? "Location TBD"}</p>
-              <p className="event-desc">{ev.description?.slice(0, 120)}{ev.description?.length > 120 ? "..." : ""}</p>
+              <p className="event-date">
+                {ev.date} • {ev.location ?? "Location TBD"}
+              </p>
+              <p className="event-desc">
+                {ev.description?.slice(0, 120)}
+                {ev.description?.length > 120 ? "..." : ""}
+              </p>
               <div className="event-buttons">
-                <Link to={`/events/${ev.id}`} className="btn">Details</Link>
-                <Link to={`/register/${ev.id}`} className="btn">Register</Link>
+                <Link to={`/events/${ev.id}`} className="btn btn-retail">
+                  Details
+                </Link>
+                <Link to={`/register/${ev.id}`} className="btn btn-register">
+                  Register
+                </Link>
               </div>
             </div>
           ))}

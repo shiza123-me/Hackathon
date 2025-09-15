@@ -1,94 +1,94 @@
-:root {
-  --navy-dark: #063970;
-  --navy-light: #1E3A8A;
-  --white: #fff;
-  --gray-light: #f1f3f6;
-}
-
-.admin-login-page {
-  min-height: 100vh;
+.admin-login-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(to right, #1E3A8A, #063970);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
   padding: 20px;
 }
 
+/* ===== The Card ===== */
 .admin-login-card {
-  background-color: var(--white);
-  padding: 40px 35px;
-  border-radius: 16px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  background: #fff;
   width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  max-width: 400px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   text-align: center;
-  transition: transform 0.3s;
-}
-
-.admin-login-card:hover {
-  transform: translateY(-5px);
 }
 
 .admin-login-card h2 {
-  font-size: 28px;
-  color: var(--navy-dark);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #333;
 }
 
-.admin-login-desc {
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 15px;
+.login-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 20px;
 }
 
+/* Input */
 .admin-login-card input {
+  width: 100%;
   padding: 12px 15px;
-  font-size: 16px;
-  border-radius: 30px;
+  margin-bottom: 15px;
   border: 1px solid #ccc;
+  border-radius: 8px;
   outline: none;
-  width: 100%;
-  transition: border-color 0.3s;
+  font-size: 0.95rem;
 }
 
-.admin-login-card input:focus {
-  border-color: var(--navy-dark);
-}
-
-.btn-login, .btn-google {
-  padding: 12px;
-  width: 100%;
-  border: none;
-  border-radius: 30px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.3s;
-}
-
+/* Buttons */
 .btn-login {
-  background-color: var(--navy-dark);
-  color: var(--white);
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #2575fc;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
 }
-
 .btn-login:hover {
-  background-color: var(--navy-light);
+  background: #1b5fd6;
 }
 
 .btn-google {
-  background-color: #1976D2;
-  color: var(--white);
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #db4437;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
 }
-
 .btn-google:hover {
-  background-color: #1565C0;
+  background: #b53629;
 }
 
+/* Divider */
 .divider {
-  margin: 10px 0;
-  font-size: 14px;
+  margin: 15px 0;
+  font-size: 0.85rem;
   color: #888;
+  display: flex;
+  align-items: center;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+  margin: 0 8px;
 }

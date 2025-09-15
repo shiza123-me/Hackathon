@@ -1,5 +1,102 @@
-.admin-popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; }
-.admin-popup-container { background:#1B3A57; color:#fff; padding:2rem; border-radius:12px; width:360px; text-align:center; }
-.admin-popup-container input { width:100%; padding:0.6rem; margin:1rem 0; border-radius:6px; border:none; }
-.btn-login { padding:0.6rem 1rem; background:#4A90E2; border:none; border-radius:6px; color:#fff; cursor:pointer; font-weight:bold; }
-.btn-login:hover { background:#357ABD; }
+/* ===== Overlay (background dim) ===== */
+.admin-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* always on top */
+  animation: fadeIn 0.4s ease;
+}
+
+/* ===== Popup Container ===== */
+.admin-popup-container {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.4s ease;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Title */
+.admin-popup-container h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Input Field ===== */
+.admin-popup-container input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.admin-popup-container input:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 6px rgba(37, 117, 252, 0.4);
+}
+
+/* ===== Login Button ===== */
+.btn-login {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 117, 252, 0.4);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(25px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== Responsive (Mobile) ===== */
+@media (max-width: 480px) {
+  .admin-popup-container {
+    padding: 20px 15px;
+  }
+
+  .admin-popup-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn-login {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+}

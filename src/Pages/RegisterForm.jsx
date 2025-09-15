@@ -9,70 +9,116 @@ import "./RegisterForm.css";
 export default function RegisterForm() {
   const { id } = useParams(); // event id
   const nav = useNavigate();
+
   const [event, setEvent] = useState(null);
   const [loadingEvent, setLoadingEvent] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState({ show: false, type: "", message: "" });
   const [user, setUser] = useState(null);
   const [registered, setRegistered] = useState(false);
+
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
 
-  // Track Firebase user
+  /** Toast helper */
+  const showToast = (type, message, duration = 2500) => {
+    setToast({ show: true, type, message });
+    setTimeout(() => setToast({ show: false, type: "", message: "" }), duration);
+  };
+
+  /** Track Firebase auth state */
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => {
       if (u) {
         setUser(u);
-        setForm((f) => ({ ...f, name: u.displayName || "", email: u.email || "" }));
-      } else setUser(null);
+        setForm((f) => ({
+          ...f,
+          name: u.displayName || "",
+          email: u.email || "",
+        }));
+      } else {
+        setUser(null);
+      }
     });
     return () => unsub();
   }, []);
 
-  // Load event
+  /** Load event */
   useEffect(() => {
     const loadEvent = async () => {
       setLoadingEvent(true);
       try {
-        const d = await getDoc(doc(db, "events", id));
-        if (d.exists()) setEvent({ id: d.id, ...d.data() });
-        else setToast({ show: true, type: "error", message: "Event not found" });
+        const snap = await getDoc(doc(db, "events", id));
+        if (snap.exists()) {
+          setEvent({ id: snap.id, ...snap.data() });
+        } else {
+          showToast("error", "Event not found");
+        }
       } catch (err) {
         console.error(err);
-        setToast({ show: true, type: "error", message: "Failed to load event" });
+        showToast("error", "Failed to load event");
       } finally {
         setLoadingEvent(false);
-        setTimeout(() => setToast({ show: false }), 2500);
       }
     };
     loadEvent();
   }, [id]);
 
+  /** Register user in Firestore */
+  const registerUser = async (data) => {
+    await addDoc(collection(db, "registrations"), {
+      ...data,
+      eventId: id,
+      timestamp: serverTimestamp(),
+    });
+    setRegistered(true);
+    showToast("success", "Registered successfully!");
+    setTimeout(() => nav("/success"), 1200);
+  };
+
+  /** Google register/login */
   const handleGoogleRegister = async () => {
     setSubmitting(true);
     try {
       const result = await signInWithPopup(auth, provider);
       const u = result.user;
-      setUser(u);
-      setForm((f) => ({ ...f, name: u.displayName || "", email: u.email || "" }));
 
-      await addDoc(collection(db, "registrations"), {
-        eventId: id,
-        name: u.displayName,
+      setUser(u);
+      setForm((f) => ({
+        ...f,
+        name: u.displayName || "",
+        email: u.email || "",
+      }));
+
+      await registerUser({
+        name: u.displayName || "Unknown",
         email: u.email,
         phone: form.phone || "",
         userId: u.uid,
-        timestamp: serverTimestamp(),
       });
-
-      setToast({ show: true, type: "success", message: "Registered successfully!" });
-      setRegistered(true);
-      setTimeout(() => nav("/success"), 1000);
     } catch (err) {
       console.error(err);
-      setToast({ show: true, type: "error", message: "Google login/register failed" });
+      showToast("error", "Google login/register failed");
     } finally {
       setSubmitting(false);
-      setTimeout(() => setToast({ show: false }), 2500);
+    }
+  };
+
+  /** Manual form submit */
+  const handleManualRegister = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      await registerUser({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        userId: user?.uid || null,
+      });
+    } catch (err) {
+      console.error(err);
+      showToast("error", "Failed to register");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -82,42 +128,26 @@ export default function RegisterForm() {
   return (
     <div className="register-container">
       <Toast show={toast.show} type={toast.type} message={toast.message} />
+
       <div className="register-card">
         <h2>Register for: {event.title}</h2>
-        <p className="event-meta">{event.date} • {event.location}</p>
+        <p className="event-meta">
+          {event.date} • {event.location}
+        </p>
 
         {!registered ? (
           <>
-            <button className="btn-google" onClick={handleGoogleRegister} disabled={submitting}>
+            {/* Google Register */}
+            <button
+              className="btn-google"
+              onClick={handleGoogleRegister}
+              disabled={submitting}
+            >
               {submitting ? "Registering..." : "Register / Login with Google"}
             </button>
 
-            <form
-              className="register-form"
-              onSubmit={async (e) => {
-                e.preventDefault();
-                setSubmitting(true);
-                try {
-                  await addDoc(collection(db, "registrations"), {
-                    eventId: id,
-                    name: form.name,
-                    email: form.email,
-                    phone: form.phone,
-                    userId: user?.uid || null,
-                    timestamp: serverTimestamp(),
-                  });
-                  setToast({ show: true, type: "success", message: "Registered successfully!" });
-                  setRegistered(true);
-                  setTimeout(() => nav("/success"), 1000);
-                } catch (err) {
-                  console.error(err);
-                  setToast({ show: true, type: "error", message: "Failed to register" });
-                } finally {
-                  setSubmitting(false);
-                  setTimeout(() => setToast({ show: false }), 2500);
-                }
-              }}
-            >
+            {/* Manual Form */}
+            <form className="register-form" onSubmit={handleManualRegister}>
               <label>Full Name</label>
               <input
                 type="text"
@@ -125,6 +155,7 @@ export default function RegisterForm() {
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
               />
+
               <label>Email</label>
               <input
                 type="email"
@@ -132,6 +163,7 @@ export default function RegisterForm() {
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 required
               />
+
               <label>Phone</label>
               <input
                 type="tel"
@@ -139,13 +171,18 @@ export default function RegisterForm() {
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 required
               />
-              <button type="submit" className="btn-register" disabled={submitting}>
+
+              <button
+                type="submit"
+                className="btn-register"
+                disabled={submitting}
+              >
                 {submitting ? "Registering..." : "Register"}
               </button>
             </form>
           </>
         ) : (
-          <p className="registered-msg">You are registered for this event!</p>
+          <p className="registered-msg">🎉 You are registered for this event!</p>
         )}
       </div>
     </div>

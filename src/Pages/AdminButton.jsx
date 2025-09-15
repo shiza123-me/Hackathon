@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { auth } from "../firebase";
 import Toast from "../components/Toast";
-import "./AdminLogin.css";
+import "./AdminButton.css";
 
 export default function AdminLogin({ onAdminLogin }) {
   const [email, setEmail] = useState("");

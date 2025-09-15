@@ -1,5 +1,70 @@
-.home-container { display:flex; justify-content:center; align-items:center; height:100vh; background:#E3F2FD; }
-.home-form { background:#fff; padding:2rem; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.2); text-align:center; width:320px; }
-.home-form input { width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:6px; border:1px solid #ccc; }
-.home-form button { width:100%; padding:0.8rem 1rem; background:#1976D2; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
-.home-form button:hover { background:#1565C0; }
+/* Fullscreen background */
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #1C1C84 ;/* gradient */
+  padding: 1rem;
+}
+
+/* Card form */
+.home-form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  text-align: center;
+  width: 100%;
+  max-width: 360px; /* responsive */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Heading */
+.home-form h2 {
+  margin-bottom: 1.2rem;
+  color: #1C1C84;
+  font-size: 22px;
+}
+
+/* Inputs */
+.home-form input {
+  width: 100%;
+  padding: 0.9rem;
+  margin: 0.6rem 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.home-form input:focus {
+  border-color: #1976D2;
+  box-shadow: 0 0 6px rgba(25,118,210,0.3);
+  outline: none;
+}
+
+/* Button */
+.home-form button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: #1C1C84;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  margin-top: 0.8rem;
+  transition: background 0.3s ease;
+}
+
+.home-form button:hover {
+  background: #1565C0;
+}
+
+/* Subtle animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

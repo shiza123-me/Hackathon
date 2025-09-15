@@ -1,45 +1,36 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "../firebase";
-import "./Nav.css"; // Import your CSS
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./Nav.css";
 
 export default function Navbar() {
-  const [user, setUser] = useState(null);
-  const nav = useNavigate();
-
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u ? { name: u.displayName, email: u.email, uid: u.uid, photo: u.photoURL } : null);
-    });
-    return () => unsub();
-  }, []);
-
-  const logout = async () => {
-    await signOut(auth);
-    nav("/");
-  };
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="navbar">
+    <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="logo">Event Registration</Link>
+        {/* Logo / Brand */}
+        <div className="logo">
+          <Link to="/">Event Registration</Link>
+        </div>
 
-        <nav className="nav-links">
-          <Link to="/events" className="nav-item">Events</Link>
-          <Link to="/admin" className="nav-item">Admin</Link>
+        {/* Hamburger Icon */}
+        <div className="menu-icon" onClick={() => setIsOpen(!isOpen)}>
+          ☰
+        </div>
 
-          {user ? (
-            <div className="user-info">
-              {user.photo && <img src={user.photo} alt="avatar" className="avatar" />}
-              <span className="username">{user.name?.split(" ")[0]}</span>
-              <button onClick={logout} className="btn-logout">Logout</button>
-            </div>
-          ) : (
-            <Link to="/" className="btn-login">Login</Link>
-          )}
-        </nav>
+        {/* Nav Links */}
+        <ul className={`nav-links ${isOpen ? "active" : ""}`}>
+          <li>
+            <Link to="/events">Events</Link>
+          </li>
+          <li>
+            <Link to="/admin">Admin</Link>
+          </li>
+          <li>
+            <button className="logout-btn">Logout</button>
+          </li>
+        </ul>
       </div>
-    </header>
+    </nav>
   );
 }
