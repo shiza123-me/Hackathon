@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(135deg, #063970, #1E3A8A); /* shiny navy gradient */
+ background: linear-gradient(to bottom, #0c5cc5, #FAF3E1);
   font-family: 'Arial', sans-serif;
   padding: 20px;
 }

@@ -56,10 +56,10 @@ export default function EventDetail() {
             {/* Buttons */}
             <div className="event-buttons">
               <Link to={`/register/${event.id}`} className="btn-register">
-                Register Now
+                Rejister
               </Link>
               <Link to="/events" className="btn-back">
-                Back to Events
+                Back to
               </Link>
             </div>
           </div>

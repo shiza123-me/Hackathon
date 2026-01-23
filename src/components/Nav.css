@@ -1,13 +1,13 @@
 /* Navbar Base */
 .navbar {
   width: 100%;
-  background: #000080; /* Dark navy */
+   background: linear-gradient(to right, #0c5cc5, #FAF3E1);
   color: #fff;
   position: sticky;
   top: 0;
   left: 0;
-  z-index: 1000;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+ 
 }
 
 /* Container */
@@ -32,13 +32,15 @@
   display: flex;
   list-style: none;
   gap: 20px;
+   align-items: center;
 }
 
 .nav-links li a {
-  color: #fff;
+  color: gray;
   text-decoration: none;
   font-size: 16px;
   transition: color 0.3s ease;
+  top: 20px;
 }
 
 .nav-links li a:hover {

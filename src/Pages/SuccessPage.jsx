@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import "./SuccessPage.css"; // Import CSS for styling
+import "./SuccessPage.css"; 
 
 export default function SuccessPage() {
   return (

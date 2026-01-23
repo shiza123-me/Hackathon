@@ -86,7 +86,7 @@ export default function EventsList() {
                 {ev.description?.length > 120 ? "..." : ""}
               </p>
               <div className="event-buttons">
-                <Link to={`/events/${ev.id}`} className="btn btn-retail">
+                <Link to={`/events/${ev.id}`} className="btn btn-detail">
                   Details
                 </Link>
                 <Link to={`/register/${ev.id}`} className="btn btn-register">

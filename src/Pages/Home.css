@@ -4,9 +4,15 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: #1C1C84 ;/* gradient */
   padding: 1rem;
+
+  /* Top to Bottom Gradient */
+  background: linear-gradient(to bottom, #0c5cc5, #FAF3E1);
 }
+
+
+
+
 
 /* Card form */
 .home-form {
